@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Persona & Boundary Responder</title>
+  <title>Persona &amp; Boundary Responder</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f172a" />
   <style>
@@ -259,8 +259,8 @@
   <div class="container">
     <header>
       <div>
-        <h1>Persona & Boundary Responder</h1>
-        <div class="subtitle">Priest • Senatorial • Professor • Mom (No Enmeshment or JADE)</div>
+        <h1>Persona &amp; Boundary Responder</h1>
+        <div class="subtitle">Священник &bull; Сенат &bull; Профессор &bull; Мама (Без слияния и JADE)</div>
       </div>
       <div>
         <button id="openApiModalBtn" type="button">Groq API</button>
@@ -270,57 +270,57 @@
     <div class="card">
       <!-- 1. Persona -->
       <div class="section">
-        <span class="section-label">1. Choose mode / persona</span>
+        <span class="section-label">1. Выберите режим / персону</span>
         <div class="btn-group" id="personaGroup">
-          <button type="button" class="active" data-persona="priest">Priest</button>
-          <button type="button" data-persona="senate">Senatorial</button>
-          <button type="button" data-persona="professor">Professor</button>
-          <button type="button" data-persona="mom">Mom (Warm Boundary, No Enmeshment)</button>
+          <button type="button" class="active" data-persona="priest">Священник (Priest)</button>
+          <button type="button" data-persona="senate">Сенат (Senatorial)</button>
+          <button type="button" data-persona="professor">Профессор (Professor)</button>
+          <button type="button" data-persona="mom">Мама (Тёплая граница без слияния)</button>
         </div>
       </div>
 
       <!-- 2. Audience -->
       <div class="section">
-        <span class="section-label">2. Recipient</span>
+        <span class="section-label">2. Адресат</span>
         <div class="btn-group" id="audienceGroup">
-          <button type="button" class="active" data-audience="opponents">To Opponents</button>
-          <button type="button" data-audience="yourself">To Yourself</button>
+          <button type="button" class="active" data-audience="opponents">Оппонентам (To Opponents)</button>
+          <button type="button" data-audience="yourself">Для себя (To Yourself)</button>
         </div>
       </div>
 
       <!-- 3. Input + Independent Mic Language -->
       <div class="section">
         <div class="row-between">
-          <label class="section-label" for="inputText">3. Paste or dictate message</label>
+          <label class="section-label" for="inputText">3. Вставьте или продиктуйте сообщение (EN / RU)</label>
           <div class="btn-group">
-            <select id="micLang" aria-label="Voice input language" title="Speech recognition language">
-              <option value="en-US">Mic: English</option>
-              <option value="ru-RU">Mic: Russian</option>
+            <select id="micLang" aria-label="Язык микрофона / Mic Language" title="Язык распознавания речи">
+              <option value="en-US">Mic: EN (English)</option>
+              <option value="ru-RU">Mic: RU (Русский)</option>
             </select>
-            <button id="micBtn" type="button">Mic</button>
+            <button id="micBtn" type="button">Микрофон / Mic</button>
           </div>
         </div>
-        <textarea id="inputText" placeholder="Paste text or press Mic to dictate..."></textarea>
+        <textarea id="inputText" placeholder="Вставьте текст или нажмите «Микрофон»..."></textarea>
       </div>
 
       <!-- 4. Output Language & Generate -->
       <div class="section">
-        <label class="section-label" for="answerLang">4. Answer language</label>
+        <label class="section-label" for="answerLang">4. Язык ответа</label>
         <div class="action-row">
           <select id="answerLang">
-            <option value="English">English</option>
-            <option value="Russian">Russian</option>
+            <option value="Russian">Русский (Russian)</option>
+            <option value="English">English (Английский)</option>
           </select>
-          <button id="generateBtn" class="primary" type="button">Generate Response</button>
+          <button id="generateBtn" class="primary" type="button">Сгенерировать ответ</button>
         </div>
       </div>
 
       <!-- Quick Actions -->
       <div class="section">
         <div class="btn-group">
-          <button id="compressBtn" type="button">Compress (1–2 sentences)</button>
-          <button id="speakBtn" type="button">Speak</button>
-          <button id="wtfBtn" type="button">What Is Going On? / WTF</button>
+          <button id="compressBtn" type="button">Сжать (1–2 предл.)</button>
+          <button id="speakBtn" type="button">Озвучить / Speak</button>
+          <button id="wtfBtn" type="button">Что происходит? / WTF</button>
         </div>
       </div>
 
@@ -333,11 +333,11 @@
   <div id="apiModal" class="modal-backdrop">
     <div class="modal">
       <h2>Groq API Key</h2>
-      <p>Your key is stored locally in your browser (localStorage) and is used only for direct requests to api.groq.com.</p>
+      <p>Ключ сохраняется локально в вашем браузере (localStorage) и используется только для запросов к api.groq.com.</p>
       <input id="apiKeyInput" type="password" placeholder="gsk_..." />
       <div class="btn-group" style="justify-content: flex-end;">
-        <button id="closeApiModalBtn" type="button">Cancel</button>
-        <button id="saveApiKeyBtn" class="active" type="button">Save</button>
+        <button id="closeApiModalBtn" type="button">Отмена</button>
+        <button id="saveApiKeyBtn" class="active" type="button">Сохранить</button>
       </div>
     </div>
   </div>
@@ -434,7 +434,7 @@
       outputBox.classList.add("visible");
     }
 
-    // Speech Recognition — strictly uses micLangSelect, independent of answerLangSelect
+    // Speech Recognition — strictly uses micLangSelect, completely independent of answerLangSelect
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
     let isRecording = false;
@@ -447,8 +447,8 @@
       recognition.onstart = () => {
         isRecording = true;
         micBtn.classList.add("recording");
-        micBtn.textContent = "Listening...";
-        setStatus(`Listening (${micLangSelect.value})...`);
+        micBtn.textContent = "Слушаю... / Listening...";
+        setStatus(`Распознавание речи (${micLangSelect.value})...`);
       };
 
       recognition.onresult = (event) => {
@@ -456,17 +456,17 @@
         inputText.value = inputText.value
           ? inputText.value.trim() + " " + transcript
           : transcript;
-        setStatus("Done.");
+        setStatus("Готово.");
       };
 
       recognition.onerror = (event) => {
-        setStatus(`Microphone error: ${event.error}`, true);
+        setStatus(`Ошибка микрофона: ${event.error}`, true);
       };
 
       recognition.onend = () => {
         isRecording = false;
         micBtn.classList.remove("recording");
-        micBtn.textContent = "Mic";
+        micBtn.textContent = "Микрофон / Mic";
       };
 
       micBtn.addEventListener("click", () => {
@@ -474,34 +474,35 @@
           recognition.stop();
           return;
         }
+        // Force explicit input language on every click
         recognition.lang = micLangSelect.value;
         try {
           recognition.start();
         } catch (err) {
-          setStatus("Microphone is already active.", true);
+          setStatus("Микрофон уже активен.", true);
         }
       });
     } else {
       micBtn.disabled = true;
-      micBtn.title = "Speech recognition is not supported in this browser";
+      micBtn.title = "SpeechRecognition не поддерживается в этом браузере";
     }
 
     // Groq API Request
     async function callGroq(mode) {
       const apiKey = (localStorage.getItem("groq_api_key") || "").trim();
       if (!apiKey) {
-        setStatus("Please enter your Groq API key first (top right button).", true);
+        setStatus("Сначала укажите ключ Groq API (кнопка в правом верхнем углу).", true);
         apiModal.classList.add("open");
         return;
       }
 
       const text = inputText.value.trim();
       if (!text && mode !== "compress") {
-        setStatus("Please enter or dictate a message first.", true);
+        setStatus("Введите или продиктуйте сообщение.", true);
         return;
       }
 
-      const outLang = answerLangSelect.value; // "English" or "Russian"
+      const outLang = answerLangSelect.value; // "Russian" or "English"
       let systemInstruction = "";
       let userPrompt = "";
 
@@ -514,7 +515,7 @@
       } else if (mode === "compress") {
         const source = lastOutput || text;
         if (!source) {
-          setStatus("No text available to compress.", true);
+          setStatus("Нет текста для сжатия.", true);
           return;
         }
         systemInstruction =
@@ -528,7 +529,7 @@
         userPrompt = text;
       }
 
-      setStatus("Generating response...");
+      setStatus("Генерация ответа...");
       try {
         const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
           method: "POST",
@@ -555,7 +556,7 @@
         showOutput(reply);
         setStatus("");
       } catch (err) {
-        setStatus(`Groq API error: ${err.message}`, true);
+        setStatus(`Ошибка Groq API: ${err.message}`, true);
       }
     }
 
@@ -563,11 +564,11 @@
     document.getElementById("compressBtn").addEventListener("click", () => callGroq("compress"));
     document.getElementById("wtfBtn").addEventListener("click", () => callGroq("wtf"));
 
-    // Text-to-Speech (matches Section 4 answer language)
+    // Text-to-Speech (matches Section 4 output language)
     document.getElementById("speakBtn").addEventListener("click", () => {
       const textToSpeak = lastOutput || inputText.value.trim();
       if (!textToSpeak) {
-        setStatus("No text to read aloud.", true);
+        setStatus("Нет текста для озвучивания.", true);
         return;
       }
       window.speechSynthesis.cancel();
