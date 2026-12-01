@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Boundary &amp; Enmeshment Responder</title>
+  <title>Boundary & Enmeshment Responder</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -54,6 +54,17 @@
       gap: 8px;
       margin-bottom: 6px;
       flex-wrap: wrap;
+    }
+    .mic-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .mic-controls select {
+      width: auto;
+      margin-bottom: 0;
+      padding: 7px 10px;
+      font-size: 0.85rem;
     }
     label {
       display: block;
@@ -167,25 +178,24 @@
 <body>
   <header>
     <div>
-      <h1 id="uiTitle">Контроль границ / Boundary Responder</h1>
-      <div id="uiSubtitle" class="subtitle">Сепарация и границы · Без проекций и JADE</div>
+      <h1 id="uiTitle">Boundary & Enmeshment Responder</h1>
+      <div id="uiSubtitle" class="subtitle">Independence & boundaries · No projections or JADE</div>
     </div>
     <div class="header-controls">
-      <button class="secondary" id="uiLangBtn" onclick="toggleUiLang()">EN / RU</button>
       <button class="secondary" id="uiSettingsBtn" onclick="toggleSettings()">Groq API</button>
     </div>
   </header>
 
   <div id="settingsPanel" class="card" style="display:none;">
-    <label id="lblApiKey">Groq API Ключ (сохраняется только в вашем браузере)</label>
+    <label id="lblApiKey">Groq API Key (Stored locally in your browser)</label>
     <input type="password" id="apiKey" placeholder="gsk_..." onchange="saveSettings()" />
     <div class="label-row">
-      <label id="lblModel" for="modelName">Модель Groq (Model ID)</label>
-      <button type="button" class="secondary" id="btnFetchGroq" onclick="fetchGroqModels()">Загрузить модели / Fetch Models</button>
+      <label id="lblModel" for="modelName">Groq Model ID</label>
+      <button type="button" class="secondary" id="btnFetchGroq" onclick="fetchGroqModels()">Fetch Models</button>
     </div>
     <input type="text" id="modelName" placeholder="openai/gpt-oss-20b" onchange="saveSettings()" />
     <div id="groqModelsWrap" style="display:none;">
-      <label id="lblGroqList" for="groqModelSelect">Активные модели Groq</label>
+      <label id="lblGroqList" for="groqModelSelect">Active Groq Models</label>
       <select id="groqModelSelect" onchange="applySelectedGroqModel()"></select>
     </div>
     <div id="apiStatus" class="status-toast" style="margin-bottom:6px;"></div>
@@ -193,78 +203,84 @@
 
   <div class="card">
     <div id="uiGrounding" class="grounding">
-      <strong>Автономия взрослого:</strong> Вы — отдельный взрослый человек со своей жизнью и отношениями. Родительские проекции их собственных связей, ожиданий и тревог — это их история, а не ваше расписание. Не используйте <strong>JADE</strong>.
+      <strong>Adult Autonomy Check:</strong> You are an independent adult with your own life and relationships. A parent projecting their own relationships with loved ones, expectations, or anxieties onto you is their story, not your obligation. Do not <strong>J</strong>ustify, <strong>A</strong>rgue, <strong>D</strong>efend, or <strong>E</strong>xplain.
     </div>
   </div>
 
   <div class="card">
     <div class="label-row">
-      <label id="lblIncoming" for="incoming">1. Вставьте или продиктуйте сообщение (RU / EN)</label>
-      <button type="button" class="secondary" id="btnMic" onclick="toggleMic()">Микрофон / Mic</button>
+      <label id="lblIncoming" for="incoming">1. Paste or Dictate Incoming Message</label>
+      <div class="mic-controls">
+        <select id="micLang" aria-label="Voice Input Language" onchange="saveSettings()">
+          <option value="en-US">Mic: English</option>
+          <option value="ru-RU">Mic: Russian</option>
+        </select>
+        <button type="button" class="secondary" id="btnMic" onclick="toggleMic()">Mic / Speak</button>
+      </div>
     </div>
-    <textarea id="incoming" placeholder="Вставьте сообщение или нажмите «Микрофон / Mic»..."></textarea>
+    <textarea id="incoming" placeholder="Paste a message or press Mic to speak..."></textarea>
     <div id="micStatus" class="status-toast" style="margin-bottom:10px;"></div>
 
     <div class="row">
       <div>
-        <label id="lblStance" for="stance">2. Стиль границ</label>
+        <label id="lblStance" for="stance">2. Boundary Stance</label>
         <select id="stance">
-          <option value="medium" id="optMedium">Medium Chill (Спокойно, тепло, без вовлечения)</option>
-          <option value="gray" id="optGray">Gray Rock (Серый камень: сухо и по факту)</option>
-          <option value="firm" id="optFirm">Firm Limit (Жёсткая граница и рамка времени)</option>
+          <option value="medium" id="optMedium">Medium Chill (Warm, calm, detached)</option>
+          <option value="gray" id="optGray">Gray Rock (Minimal, neutral, factual)</option>
+          <option value="firm" id="optFirm">Firm Limit (Clear boundary & timeline)</option>
         </select>
       </div>
       <div>
-        <label id="lblReplyLang" for="lang">3. Язык ответа (Output Language)</label>
+        <label id="lblReplyLang" for="lang">3. Reply Language (Output Language)</label>
         <select id="lang">
-          <option value="auto">Авто (как во входящем / Auto-detect)</option>
-          <option value="ru">Русский (Russian)</option>
-          <option value="en">English (Английский)</option>
+          <option value="auto">Auto-detect (Match incoming)</option>
+          <option value="en">English</option>
+          <option value="ru">Russian</option>
         </select>
       </div>
     </div>
 
-    <button id="btnGenerate" onclick="analyzeWithGroq()" style="width:100%;">Разобрать через Groq и создать ответ</button>
+    <button id="btnGenerate" onclick="analyzeWithGroq()" style="width:100%;">Analyze with Groq & Draft Reply</button>
 
     <div class="actions">
-      <button type="button" class="secondary" id="btnWtf" onclick="explainWtf()">Что за хрень? / WTF Is Going On?</button>
-      <button type="button" class="secondary" id="btnSummary" onclick="summarizeOutput()">Сжать (1–2 предл.) / Summary</button>
-      <button type="button" class="secondary" id="btnSpeak" onclick="toggleSpeakReply()">Озвучить / Speak</button>
+      <button type="button" class="secondary" id="btnWtf" onclick="explainWtf()">WTF Is Going On?</button>
+      <button type="button" class="secondary" id="btnSummary" onclick="summarizeOutput()">Summary (1–2 sentences)</button>
+      <button type="button" class="secondary" id="btnSpeak" onclick="toggleSpeakReply()">Speak Reply</button>
     </div>
 
     <div id="wtfWrap" style="display:none;">
-      <label id="lblWtfOut" style="margin-top:12px;">Прямой разбор для себя (без фильтра)</label>
+      <label id="lblWtfOut" style="margin-top:12px;">Straight Self-Talk / Reality Check (Unfiltered)</label>
       <div id="wtfText" class="wtf-box"></div>
     </div>
 
     <div id="summaryWrap" style="display:none;">
-      <label id="lblSummaryOut" style="margin-top:12px;">Короткий вывод (макс. 1–2 предложения)</label>
+      <label id="lblSummaryOut" style="margin-top:12px;">Short Summary (1–2 sentences max)</label>
       <div id="summaryText" class="summary-box"></div>
     </div>
   </div>
 
   <div id="outputCard" class="card" style="display:none;">
-    <label id="lblHooks">Обнаруженные крючки и проекции</label>
+    <label id="lblHooks">Detected Enmeshment, Projections & Hooks</label>
     <div id="hooksList" style="margin-bottom:12px;"></div>
 
-    <label id="lblFact">Сухой факт (без проекций и давления)</label>
+    <label id="lblFact">Literal Core Fact (Without Projections or Pressure)</label>
     <div id="coreFact" style="font-size:0.9rem; color:#cbd5e1; margin-bottom:12px;"></div>
 
-    <label id="lblReply">Готовый добрый ответ маме (копировать и отправить)</label>
+    <label id="lblReply">Kind Reply for Mom (Copy & Paste)</label>
     <div id="replyText" class="reply-box"></div>
 
     <div class="actions">
-      <button id="btnCopy" onclick="copyReply()">Скопировать ответ</button>
-      <button class="secondary" id="btnSave" onclick="saveToLog()">Сохранить в журнал</button>
+      <button id="btnCopy" onclick="copyReply()">Copy Reply</button>
+      <button class="secondary" id="btnSave" onclick="saveToLog()">Save to Private Log</button>
       <span id="copyStatus" class="status-toast"></span>
     </div>
   </div>
 
   <div class="card">
     <details>
-      <summary id="lblLogSummary">Личный журнал границ (хранится локально в браузере)</summary>
+      <summary id="lblLogSummary">Private Boundary Log (Stored Locally)</summary>
       <div id="logContainer" style="margin-top:10px;"></div>
-      <button class="secondary" id="btnClearLog" onclick="clearLog()" style="margin-top:12px; font-size:0.8rem;">Очистить журнал</button>
+      <button class="secondary" id="btnClearLog" onclick="clearLog()" style="margin-top:12px; font-size:0.8rem;">Clear Log</button>
     </details>
   </div>
 
@@ -273,60 +289,13 @@
     const GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models";
     const DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b";
 
-    let uiLang = localStorage.getItem("ber_uilang") || "ru";
+    const uiLang = "en";
     let recognition = null;
     let isRecording = false;
     let isSpeaking = false;
     let baseTranscript = "";
 
     const UI_TEXT = {
-      ru: {
-        title: "Контроль границ / Boundary Responder",
-        subtitle: "Сепарация и границы · Без проекций и JADE",
-        settingsBtn: "Groq API",
-        apiKey: "Groq API Ключ (сохраняется только в вашем браузере)",
-        model: "Модель Groq (Model ID)",
-        fetchGroq: "Загрузить модели / Fetch Models",
-        groqList: "Активные модели Groq",
-        fetchingGroq: "Загрузка моделей Groq...",
-        groqLoaded: "Загружено моделей: ",
-        groqNone: "Активные модели не найдены.",
-        grounding: "<strong>Автономия взрослого:</strong> Вы — отдельный взрослый человек со своей жизнью и отношениями. Родительские проекции их собственных связей, ожиданий и тревог — это их история, а не ваше расписание. Не используйте <strong>JADE</strong>.",
-        incoming: "1. Вставьте или продиктуйте сообщение (RU / EN)",
-        placeholder: "Вставьте сообщение или нажмите «Микрофон / Mic»...",
-        micStart: "Микрофон / Mic",
-        micStop: "Стоп / Stop",
-        micListening: "Слушаю... говорите.",
-        micUnsupported: "Голосовой ввод не поддерживается в этом браузере.",
-        micDenied: "Доступ к микрофону запрещён или произошла ошибка.",
-        stance: "2. Стиль границ",
-        optMedium: "Medium Chill (Спокойно, тепло, без вовлечения)",
-        optGray: "Gray Rock (Серый камень: сухо и по факту)",
-        optFirm: "Firm Limit (Жёсткая граница и рамка времени)",
-        replyLang: "3. Язык ответа (Output Language)",
-        btnGenerate: "Разобрать через Groq и создать ответ",
-        hooks: "Обнаруженные крючки и проекции",
-        fact: "Сухой факт (без проекций и давления)",
-        reply: "Готовый добрый ответ маме (копировать и отправить)",
-        btnCopy: "Скопировать ответ",
-        btnWtf: "Что за хрень? / WTF Is Going On?",
-        wtfOut: "Прямой разбор для себя (без фильтра)",
-        wtfLoading: "Разбираю, что тут реально происходит...",
-        btnSpeak: "Озвучить / Speak",
-        btnStopSpeak: "Стоп / Stop",
-        ttsUnsupported: "Озвучивание не поддерживается в этом браузере.",
-        btnSummary: "Сжать (1–2 предл.) / Summary",
-        summaryOut: "Короткий вывод (макс. 1–2 предложения)",
-        summarizing: "Сжимаю до 1–2 предложений...",
-        btnSave: "Сохранить в журнал",
-        logSummary: "Личный журнал границ (хранится локально в браузере)",
-        btnClearLog: "Очистить журнал",
-        copied: "Скопировано!",
-        saved: "Сохранено!",
-        emptyLog: "Записей пока нет.",
-        missingKey: "Укажите Groq API ключ в настройках перед запуском.",
-        missingInput: "Сначала вставьте или продиктуйте текст сообщения."
-      },
       en: {
         title: "Boundary & Enmeshment Responder",
         subtitle: "Independence & boundaries · No projections or JADE",
@@ -339,7 +308,7 @@
         groqLoaded: "Loaded models: ",
         groqNone: "No active models returned.",
         grounding: "<strong>Adult Autonomy Check:</strong> You are an independent adult with your own life and relationships. A parent projecting their own relationships with loved ones, expectations, or anxieties onto you is their story, not your obligation. Do not <strong>J</strong>ustify, <strong>A</strong>rgue, <strong>D</strong>efend, or <strong>E</strong>xplain.",
-        incoming: "1. Paste or Dictate Incoming Message (RU / EN)",
+        incoming: "1. Paste or Dictate Incoming Message",
         placeholder: "Paste a message or press Mic to speak...",
         micStart: "Mic / Speak",
         micStop: "Stop Mic",
@@ -384,12 +353,12 @@ Pay special attention to:
 - Relationship projection: when a parent projects their own relationships with loved ones, partners, spouses, friends, or romantic/relational scripts onto the child or uses third-party relational comparisons/triangulation.
 
 Analyze the incoming message (which may be in Russian or English).
-1. Identify up to 3 specific dynamics in "hooks" written in ${uiLanguage === "ru" ? "Russian" : "English"} (such as relationship projection, parent-child enmeshment, guilt/codependency hook, autonomy pushback, or triangulation).
-2. Extract the literal core fact in 1 short sentence in ${uiLanguage === "ru" ? "Russian" : "English"}, stripping away relationship projections, guilt, urgency, and emotional enmeshment.
+1. Identify up to 3 specific dynamics in "hooks" written in English (such as relationship projection, parent-child enmeshment, guilt/codependency hook, autonomy pushback, or triangulation).
+2. Extract the literal core fact in 1 short sentence in English, stripping away relationship projections, guilt, urgency, and emotional enmeshment.
 3. Draft a kind, polite, natural reply in ${outLanguage === "ru" ? "Russian" : "English"} to send to the parent using the "${boundaryStance}" stance:
-   - Never use the word "boundary" / "boundaries" / "границы" and never lecture, correct, or try to control the parent.
-   - Be warm/kind on the surface while firmly keeping your own adult independence, separate life, and refusal to take on projected relationship drama or emotional caretaking.
-   - Keep it free of JADE (Justify, Argue, Defend, Explain).
+  - Never use the word "boundary" / "boundaries" / "границы" and never lecture, correct, or try to control the parent.
+  - Be warm/kind on the surface while firmly keeping your own adult independence, separate life, and refusal to take on projected relationship drama or emotional caretaking.
+  - Keep it free of JADE (Justify, Argue, Defend, Explain).
 
 Return ONLY valid JSON with keys: {"hooks": ["..."], "fact": "...", "reply": "..."}`;
     }
@@ -402,8 +371,8 @@ Return ONLY valid JSON with keys: {"hooks": ["..."], "fact": "...", "reply": "..
     }
 
     function applyUiLang() {
-      const t = UI_TEXT[uiLang];
-      document.documentElement.lang = uiLang;
+      const t = UI_TEXT.en;
+      document.documentElement.lang = "en";
       document.getElementById("uiTitle").textContent = t.title;
       document.getElementById("uiSubtitle").textContent = t.subtitle;
       document.getElementById("uiSettingsBtn").textContent = t.settingsBtn;
@@ -436,20 +405,16 @@ Return ONLY valid JSON with keys: {"hooks": ["..."], "fact": "...", "reply": "..
       renderLog();
     }
 
-    function toggleUiLang() {
-      uiLang = uiLang === "ru" ? "en" : "ru";
-      localStorage.setItem("ber_uilang", uiLang);
-      applyUiLang();
-    }
-
     window.onload = () => {
       localStorage.setItem("ber_provider", "groq");
+      localStorage.setItem("ber_uilang", "en");
       document.getElementById("apiKey").value = localStorage.getItem("ber_apikey") || "";
       const savedModel = localStorage.getItem("ber_model");
       document.getElementById("modelName").value =
         savedModel && savedModel !== "llama-3.1-8b-instant" ? savedModel : DEFAULT_GROQ_MODEL;
       localStorage.setItem("ber_model", document.getElementById("modelName").value);
       document.getElementById("lang").value = localStorage.getItem("ber_replylang") || "auto";
+      document.getElementById("micLang").value = localStorage.getItem("ber_miclang") || "en-US";
       applyUiLang();
       if ("speechSynthesis" in window) {
         window.speechSynthesis.getVoices();
@@ -465,6 +430,7 @@ Return ONLY valid JSON with keys: {"hooks": ["..."], "fact": "...", "reply": "..
       localStorage.setItem("ber_provider", "groq");
       localStorage.setItem("ber_apikey", document.getElementById("apiKey").value.trim());
       localStorage.setItem("ber_model", document.getElementById("modelName").value.trim() || DEFAULT_GROQ_MODEL);
+      localStorage.setItem("ber_miclang", document.getElementById("micLang").value);
     }
 
     function applySelectedGroqModel() {
@@ -559,14 +525,8 @@ Return ONLY valid JSON with keys: {"hooks": ["..."], "fact": "...", "reply": "..
       }
 
       recognition = new SpeechRec();
-      const forcedLang = document.getElementById("lang").value;
-      if (forcedLang === "en") {
-        recognition.lang = "en-US";
-      } else if (forcedLang === "ru") {
-        recognition.lang = "ru-RU";
-      } else {
-        recognition.lang = uiLang === "ru" ? "ru-RU" : "en-US";
-      }
+      // Uses dedicated Mic Language selector, completely independent of Reply Language
+      recognition.lang = document.getElementById("micLang").value;
 
       recognition.continuous = true;
       recognition.interimResults = true;
@@ -724,7 +684,7 @@ Return ONLY valid JSON with keys: {"hooks": ["..."], "fact": "...", "reply": "..
       }
 
       box.textContent = UI_TEXT[uiLang].wtfLoading;
-      const targetLang = uiLang === "ru" ? "Russian" : "English";
+      const targetLang = "English";
 
       try {
         const r = await fetch(GROQ_CHAT_URL, {
@@ -885,7 +845,7 @@ Return ONLY valid JSON with keys: {"hooks": ["..."], "fact": "...", "reply": "..
         return;
       }
 
-      document.getElementById("replyText").textContent = uiLang === "ru" ? "Groq анализирует сообщение..." : "Groq analyzing message...";
+      document.getElementById("replyText").textContent = "Groq analyzing message...";
 
       const systemPrompt = buildSystemPrompt(uiLang, outLang, stance);
 
